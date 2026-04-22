@@ -1,0 +1,211 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+:root {
+  --bg-deep: #0a152e;
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --accent: #e63946; 
+  --accent-hover: #b91d2a;
+  --text-main: #ffffff;
+  --text-dim: #a0aec0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 6%;
+  background: #0a152e; /* Tirei a transparência total que podia estar bugando */
+  border-bottom: 1px solid var(--glass-border);
+  position: sticky;
+  top: 0;
+  z-index: 1000; /* Garante que fica no topo */
+}
+
+.logo-nav { 
+  height: 40px; 
+  display: block;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.search-box {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--glass-border);
+  padding: 8px 15px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.search-box input {
+  background: none;
+  border: none;
+  color: white;
+  outline: none;
+  width: 180px;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+  position: fixed;
+  right: -320px;
+  top: 0;
+  width: 300px;
+  height: 100vh;
+  background: #0d1b3a; /* Cor sólida para não ficar transparente */
+  z-index: 2000; /* Mais alto que a navbar */
+  padding: 40px;
+  transition: 0.4s ease-in-out;
+  box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+}
+
+.sidebar.open { right: 0; }
+
+.close-sidebar {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 2.5rem;
+  cursor: pointer;
+  margin-bottom: 30px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nav-item {
+  color: white;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.group-title {
+  color: var(--text-dim);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  margin-top: 10px;
+}
+
+.group-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 15px;
+  margin-top: 10px;
+}
+
+.group-items a {
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.nav-item:hover, .group-items a:hover { color: var(--accent); }
+
+/* Overlay de desfoque - Ajustado */
+.blur-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6); /* Escurece um pouco para dar foco à sidebar */
+  backdrop-filter: blur(4px);
+  z-index: 1500;
+}
+
+/* --- CONTEÚDO --- */
+.content-wrapper { 
+  padding: 60px 10%; 
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.glass-section {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--glass-border);
+  padding: 40px;
+  border-radius: 20px;
+  margin-bottom: 40px;
+}
+
+.glass-section.reverse { flex-direction: row-reverse; }
+
+.image-container img {
+  width: 100%;
+  max-width: 450px;
+  border-radius: 15px;
+  object-fit: cover;
+}
+
+.text-container { flex: 1; }
+
+.badge { 
+  color: var(--accent); 
+  font-weight: 800; 
+  text-transform: uppercase; 
+  font-size: 0.75rem;
+}
+
+.text-container h2 {
+  font-size: 2.2rem;
+  margin: 10px 0 20px;
+}
+
+.text-container p {
+  color: var(--text-dim);
+  margin-bottom: 30px;
+}
+
+/* Estilo do Botão Hamburguer */
+.menu-trigger {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px; /* Espaço entre as barrinhas */
+  padding: 5px;
+  z-index: 1001; /* Garante que fique acima da navbar */
+}
+
+.bar {
+  width: 30px;
+  height: 3px;
+  background-color: var(--text-main); /* Branco */
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+.bar.short {
+  width: 20px; /* A barrinha do meio fica menor, um charme extra */
+  align-self: flex-end;
+}
+
+.menu-trigger:hover .bar {
+  background-color: var(--accent); /* Fica vermelho no hover */
+}
