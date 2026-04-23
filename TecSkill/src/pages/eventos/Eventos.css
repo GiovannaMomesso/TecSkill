@@ -1,0 +1,105 @@
+/* src/pages/eventos/Eventos.css */
+
+/* Container principal que segura o conteúdo da página */
+.eventos-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+/* Ajuste no parágrafo descritivo para não ficar muito colado nos cards */
+.eventos-container p {
+  margin-bottom: 20px;
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+
+/* Lista que agrupa os cards */
+.eventos-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Espaço entre um card e outro */
+}
+
+/* Estilo do Card de Evento */
+.event-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 15px;
+  border-left: 5px solid var(--accent); /* Borda lateral de destaque */
+  transition: all 0.3s ease-in-out;
+  backdrop-filter: blur(10px);
+}
+
+.event-card:hover {
+  transform: translateX(10px);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Informações do texto dentro do card */
+.event-info h4 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--text-main);
+  letter-spacing: 0.5px;
+}
+
+.event-info small {
+  color: var(--text-dim);
+  display: block;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* --- BOTÃO SAIBA+ (O toque especial) --- */
+.btn-saiba {
+  padding: 12px 25px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  border-radius: 50px; /* Formato de pílula */
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  white-space: nowrap; /* Impede o texto de quebrar linha */
+}
+
+.btn-saiba:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(230, 57, 70, 0.5); /* Efeito Glow */
+  transform: scale(1.08);
+}
+
+.btn-saiba:active {
+  transform: scale(0.95);
+}
+
+/* --- RESPONSIVIDADE (MOBILE) --- */
+@media (max-width: 768px) {
+  .event-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .btn-saiba {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .event-info h4 {
+    font-size: 1.1rem;
+  }
+}

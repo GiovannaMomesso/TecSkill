@@ -1,0 +1,38 @@
+/* src/pages/baseComum/BaseComum.css */
+
+.comum-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.comum-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.card-comum {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(76, 201, 240, 0.3); /* Borda azul clara */
+  border-left: 5px solid #e63946;
+  padding: 25px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: white;
+  text-align: center;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.card-comum:hover {
+  transform: scale(1.05);
+  background: rgba(76, 201, 240, 0.1);
+  box-shadow: 0 5px 15px #e63946;
+}
+
+.card-comum h4 {
+  margin: 0;
+  font-size: 1.1rem;
+}
