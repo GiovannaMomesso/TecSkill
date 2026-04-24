@@ -1,23 +1,31 @@
 // src/pages/baseComum/BaseComum.tsx
 import { Link } from 'react-router-dom';
-import { infoBaseComum } from '../../data/BaseComumData';
+import '../../App.css';
 import './BaseComum.css';
 
 const BaseComum = () => {
-  // Pegamos as chaves do nosso "BD" específico
-  const idsMaterias = Object.keys(infoBaseComum);
+  // Lista com todas as matérias unificadas no vermelho
+  const materias = [
+    "LPL", "Matemática", "Geografia", "Inglês", "Ciências da Natureza", 
+    "Artes", "Biologia", "História", "Filosofia", "Química", "Física", 
+    "EMAT", "EACNT", "Sociologia", "LPC", "Educação Física", "PDTCC"
+  ].map(n => ({ nome: n, cor: "vermelho" }));
 
   return (
-    <div className="glass-section comum-container">
+    <div className="glass-section" style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
       <span className="badge">Ensino Médio</span>
       <h2>Base Comum Curricular</h2>
-      <p>Acesse os materiais das disciplinas da base comum.</p>
-      
-      <div className="comum-grid">
-        {idsMaterias.map((id) => (
-          <Link key={id} to={`/materia-comum/${id}`} className="card-comum">
-            <h4>{infoBaseComum[id].titulo.split(' - ')[0]}</h4>
-            <small style={{display: 'block', marginTop: '10px', color: '#e63946'}}>Ver Conteúdo</small>
+      <p>Clique na disciplina para acessar os materiais.</p>
+
+      <div className="materias-grid">
+        {materias.map((materia, index) => (
+          <Link 
+            key={index} 
+            to={`/materia-comum/${materia.nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, '-')}`} 
+            className={`materia-card ${materia.cor}`}
+          >
+            <h4>{materia.nome}</h4>
+            <span>Acessar</span>
           </Link>
         ))}
       </div>

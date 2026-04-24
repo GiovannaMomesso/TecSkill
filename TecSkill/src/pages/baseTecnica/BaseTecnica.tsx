@@ -6,7 +6,7 @@ import './BaseTecnica.css';
 const BaseTecnica = () => {
   const materias = [
     // VERMELHAS
-    ...["Sistemas Embarcados", "Programação Web", "IPSSI", "PAM", "QTS", "Banco de Dados", "Desenvolvimento de Sistemas", "PA", "PTIC", "SE IoT", "ECO"].map(n => ({ nome: n, cor: "vermelho" })),
+    ...["SE", "PW", "IPSSI", "PAM", "QTS", "Banco de Dados", "DS", "PA", "PTIC", "SE IoT", "ECO"].map(n => ({ nome: n, cor: "vermelho" })),
     
     // ROXAS
     ...["NJRD", "Game Art", "OSA", "ADJD", "CPRT", "POO", "LP", "MO 3D", "DJW", "ANI3D", "TLBD", "MJD"].map(n => ({ nome: n, cor: "roxo" })),

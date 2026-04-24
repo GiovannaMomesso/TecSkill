@@ -1,3 +1,5 @@
+/* src/pages/home/Home.css */
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
 
 :root {
@@ -10,7 +12,12 @@
   --text-dim: #a0aec0;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+/* --- RESET E GERAL --- */
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
 
 body {
   background-color: var(--bg-deep);
@@ -25,11 +32,11 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 15px 6%;
-  background: #0a152e; /* Tirei a transparência total que podia estar bugando */
+  background: #0a152e;
   border-bottom: 1px solid var(--glass-border);
   position: sticky;
   top: 0;
-  z-index: 1000; /* Garante que fica no topo */
+  z-index: 1000;
 }
 
 .logo-nav { 
@@ -67,8 +74,8 @@ body {
   top: 0;
   width: 300px;
   height: 100vh;
-  background: #0d1b3a; /* Cor sólida para não ficar transparente */
-  z-index: 2000; /* Mais alto que a navbar */
+  background: #0d1b3a;
+  z-index: 2000;
   padding: 40px;
   transition: 0.4s ease-in-out;
   box-shadow: -10px 0 30px rgba(0,0,0,0.5);
@@ -123,19 +130,19 @@ body {
 
 .nav-item:hover, .group-items a:hover { color: var(--accent); }
 
-/* Overlay de desfoque - Ajustado */
+/* Overlay de desfoque */
 .blur-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.6); /* Escurece um pouco para dar foco à sidebar */
+  background: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(4px);
   z-index: 1500;
 }
 
-/* --- CONTEÚDO --- */
+/* --- CONTEÚDO E SEÇÕES --- */
 .content-wrapper { 
   padding: 60px 10%; 
   max-width: 1400px;
@@ -151,6 +158,12 @@ body {
   padding: 40px;
   border-radius: 20px;
   margin-bottom: 40px;
+  transition: transform 0.4s ease, border-color 0.4s ease;
+}
+
+.glass-section:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(230, 57, 70, 0.3);
 }
 
 .glass-section.reverse { flex-direction: row-reverse; }
@@ -160,6 +173,11 @@ body {
   max-width: 450px;
   border-radius: 15px;
   object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.glass-section:hover .image-container img {
+  transform: scale(1.03);
 }
 
 .text-container { flex: 1; }
@@ -181,31 +199,71 @@ body {
   margin-bottom: 30px;
 }
 
-/* Estilo do Botão Hamburguer */
+/* --- BOTÕES --- */
+.btn-primary, .btn-outline {
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  border: none;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(230, 57, 70, 0.3);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--glass-border);
+  color: var(--text-main);
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--text-main);
+  transform: translateY(-3px);
+}
+
+/* --- BOTÃO HAMBURGUER --- */
 .menu-trigger {
   background: none;
   border: none;
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 5px; /* Espaço entre as barrinhas */
+  gap: 5px;
   padding: 5px;
-  z-index: 1001; /* Garante que fique acima da navbar */
+  z-index: 1001;
 }
 
 .bar {
   width: 30px;
   height: 3px;
-  background-color: var(--text-main); /* Branco */
+  background-color: var(--text-main);
   border-radius: 2px;
   transition: 0.3s;
 }
 
 .bar.short {
-  width: 20px; /* A barrinha do meio fica menor, um charme extra */
+  width: 20px;
   align-self: flex-end;
 }
 
 .menu-trigger:hover .bar {
-  background-color: var(--accent); /* Fica vermelho no hover */
+  background-color: var(--accent);
 }

@@ -1,36 +1,37 @@
-import './Home.css'; 
+import './Home.css';
+import Img1 from '../../assets/HomeImg4.png';
+import Img2 from '../../assets/HomeImg3.jpg';
 const Home = () => {
   return (
     <>
       <section className="glass-section">
         <div className="image-container">
-          <img 
-            src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=600" 
-            alt="Tech 1" 
+          <img
+            src={Img1}
+            alt="Tech 1"
           />
         </div>
         <div className="text-container">
           <span className="badge">Inovação</span>
-          <h2>Potencialize seu aprendizado técnico</h2>
+          <h2>Entrou na Etec e está perdido?</h2>
           <p>
-            O TecSkill foi desenhado para ser o elo entre a teoria da sala de aula e a prática que o mercado exige.
-          </p>
+            O novo ensino pode assustar, mas a TecSkill facilita tudo. A gente descomplica sua rotina e te ajuda a dominar o curso técnico sem estresse.          </p>
           <button className="btn-primary">Saiba mais</button>
         </div>
       </section>
 
       <section className="glass-section reverse">
         <div className="image-container">
-          <img 
-            src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=600" 
-            alt="Tech 2" 
+          <img
+            src={Img2}
+            alt="Tech 2"
           />
         </div>
         <div className="text-container">
           <span className="badge">Comunidade</span>
-          <h2>Conecte-se com o futuro</h2>
+          <h2>Matérias e eventos: a gente explica!</h2>
           <p>
-            Participe de eventos, compartilhe projetos e construa um networking sólido desde o primeiro semestre.
+            Não sofra com o conteúdo nem perca as datas importantes. Te ensinamos o que cai na prova e tudo o que rola nos eventos da Etec.
           </p>
           <button className="btn-outline">Ver Eventos</button>
         </div>

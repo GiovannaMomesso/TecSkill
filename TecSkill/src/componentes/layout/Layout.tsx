@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { Link, Outlet } from 'react-router-dom';
 import logoHorizontal from '../../assets/LogoLetras.png';
+import './Layout.css'; 
 
 const Layout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -30,8 +31,16 @@ const Layout = () => {
         <button className="close-sidebar" onClick={closeSidebar}>&times;</button>
         <nav className="sidebar-nav">
           <Link to="/" className="nav-item" onClick={closeSidebar}>Home</Link>
-          <Link to="/base-comum" className="nav-item" onClick={closeSidebar}>Base Comum</Link>
-          <Link to="/base-tecnica" className="nav-item" onClick={closeSidebar}>Base Técnica</Link>
+          
+          {/* AQUI ESTÁ O GRUPO COM NEGRITO */}
+          <div className="sidebar-group">
+            <p className="group-title">Conteúdo</p>
+            <div className="group-items">
+              <Link to="/base-comum" onClick={closeSidebar}>Base Comum</Link>
+              <Link to="/base-tecnica" onClick={closeSidebar}>Base Técnica</Link>
+            </div>
+          </div>
+
           <Link to="/eventos" className="nav-item" onClick={closeSidebar}>Eventos</Link>
         </nav>
       </aside>
@@ -39,7 +48,6 @@ const Layout = () => {
       {isSidebarOpen && <div className="blur-overlay" onClick={closeSidebar}></div>}
 
       <main className="content-wrapper">
-        {/* O Outlet é onde as páginas (Home, Materias, etc) aparecem */}
         <Outlet />
       </main>
     </div>
